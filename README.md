@@ -19,7 +19,16 @@ The proof uses integer C19 update indices and no simulations.
 - `Gouy.finite_readout_error` gives a finite-scale bound in terms of the
   retained momentum band, transverse spreading, and omitted Gaussian mass.
 
-The finite-tick existence proof gives no earliest passing resolution.
+The explicit certificate uses resolution 100,000 and timestep
+`19 / (6 * 10^10)` in native units. It bounds the normalized amplitude
+below by `0.49` and the phase error above by `0.002` radians at every
+integer tick from zero through `10^20`, for either fixed preparation.
+The one-axis endpoint is within that error of `-pi / 8`. Resolving a
+second direction with equal Gaussian width gives the `-pi / 4` endpoint.
+`Gouy.fixed_window_order` certifies strict phase ordering when the separation
+of two reference angles exceeds their combined error allowance.
+
+The explicit resolution is a sufficient witness.
 
 ## Reproduction
 

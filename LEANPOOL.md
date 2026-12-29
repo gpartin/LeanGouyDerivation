@@ -5,10 +5,10 @@ The owner project operates in the action-derived free transverse sector. The
 phase readout comes from the central complex amplitude of the exact native
 packet, referenced to its zero-momentum mode and its initial central value.
 
-The proposed challenges are the native convergence theorem, the principal
-phase theorem, and the finite-tick nonvanishing and accuracy theorem. Include
-the finite-tick amplitude error estimates. Preserve the distinction between
-a sufficient resolution and a numerically identified earliest tick.
+The proposed challenges include the native convergence theorem, the fixed
+uniform observation window, and the explicit one-axis and two-axis phase
+certificates. The whole window uses one fixed initial spectrum and timestep
+for each preparation. The explicitly certified resolution is sufficient.
 
 ## Downstream prerequisites
 

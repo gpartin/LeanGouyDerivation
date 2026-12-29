@@ -24,3 +24,7 @@ run_cmd do
 #print axioms Gouy.native_gouy_angle
 #print axioms Gouy.finite_tick_eighth_phase
 #print axioms Gouy.finite_readout_error
+
+#print axioms Gouy.explicit_one_axis_tick
+#print axioms Gouy.certified_window_angle
+#print axioms Gouy.explicit_two_axis_tick

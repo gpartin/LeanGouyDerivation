@@ -56,3 +56,19 @@ finite-tick nonvanishing and accuracy, and the finite error bound with
 separate numerator and denominator controls. The real Fourier-chart
 Jacobian cancels in the measured ratio. At each resolution the same Gaussian
 preparation supplies the initial signal and the later readout.
+
+## Strengthening the finite readout
+
+Reuse the published Gouy source at `7c2b85573d86afb807fa2ea672f6f03984ca8e44`.
+The existing `finite_readout_error` leaves a Gaussian-tail integral in its
+bound. Prove a relative analytic tail estimate and a quantitative principal
+argument estimate. Use those to certify one explicit calibration tick in the
+unchanged free sector. Next, replace the matched-time parametrization of the
+individual step by one fixed native step and variable integer ticks, and
+bound the entire window. Finally, use a separable profile with two equally
+resolved axes and one narrower transverse momentum distribution to derive
+the product phase and an exact-tick approximation from the same recurrence.
+The Airy, Moshinsky and C19Core pins above remain the source authorities.
+The finish line is a certified phase and amplitude with no simulated
+trajectory, and the two-axis reference must use the same coupled C19
+dispersion in the native readout.
