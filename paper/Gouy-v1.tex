@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\draft}{\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- Owner proof verified; not peer reviewed}}\end{center}}
+
+\hypersetup{pdftitle={Carrier-Relative Gouy Phase of Prepared Matter Waves on a Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{Carrier-Relative Gouy Phase of Prepared Matter Waves on a Reciprocal Cubic Lattice}\\[4pt]\large A complex Gaussian comparison and uniform fixed-tick phase certificate in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\draft
+\begin{abstract}
+A continuous anisotropic Gaussian spectrum is evolved in the action-derived free transverse centered update on the infinite cubic lattice. The central amplitude is normalized using its own initial value and the exact native carrier. A controlled spatial refinement gives the one-resolved-axis Gaussian complex readout and its principal phase. For a single explicit resolution and a fixed native step, the formalization bounds both the complex comparison error and principal phase over every integer tick across a finite dimensionless spreading window, for one or two resolved axes. The endpoint angles are within 0.002 radians of minus pi over eight and minus pi over four, respectively, while the normalized amplitude is at least 0.49. This owner-verified mathematical result does not assert physical calibration, general nonlinear evolutions, or an experimental optical measurement. No LeanPool acceptance or journal peer review is represented.
+\end{abstract}
+\noindent\textbf{Keywords:} Gouy phase; Gaussian diffraction; matter waves; principal argument; lattice refinement; Lean 4.
+\section{Native model and scope}
+We use the unchanged reciprocal two-field cubic lattice action, with $\Psi_i,\chi_i\in\C^3$, six face neighbors of weight 2 and twelve edge neighbors of weight 1. For the set $D$ of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i .
+\end{align*}
+In native units, with vacuum magnitude 19 and equal kinetic weights, the accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.
+\end{align*}
+The centered native update is $q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ for either field. Each result below works in its own explicitly prepared sector of this update, not in arbitrary solutions of the nonlinear action. The formalization is a calculation inside a proposed model; no empirical validation of the model follows.
+
+\section{A normalized native readout}
+The free transverse packet is synthesized from a continuous Gaussian spectrum on the momentum torus. Its phase is that of the exact centered update, not an imposed continuum wave. At width \(w\) and native step \(h\), write \(P_n(0)\) for the packet amplitude at the central site and \(R_h(0)\) for the zero-momentum root. The source defines
+\[
+ U_n(h,w)=\frac{P_n(0)}{R_h(0)^nP_0(0)} .
+\]
+The denominator is nonzero: the same packet's initial central amplitude is the integral of its positive Gaussian spectral weight, and the stable carrier has unit norm. \code{gaussian\_native\_step} connects the preparation to the action-derived update. Normalization removes the reference carrier only in the detector readout. It does not change the evolution.
+
+\section{Gaussian comparison and the principal phase}
+For dimensionless spreading time \(t\), the continuum comparison integral and its ratio are
+\[
+ G(t)=\int_\R \exp[-(1+\ii t)k^2]\,dk
+ =\left(\frac{\pi}{1+\ii t}\right)^{1/2},\qquad
+ g(t)=G(t)/G(0).
+\]
+The principal branch is fixed in the proof; \(\arg g(t)=-\arctan(t)/2\). This is the familiar matter-wave Gouy phase comparison \cite{comparison}. The new mathematical question is whether the normalized native detector approaches that complex ratio without presupposing the phase.
+
+The one-axis preparation uses resolution \(L=\ell+100\), widths \((L,L^2,L^2)\), step \(19t/(6L^2)\), and committed tick \(L^4\). For every \(0<t\le1\), the theorem \code{native\_gouy\_limit} proves
+\[
+ U_{L^4}\big(19t/(6L^2),(L,L^2,L^2)\big)\longrightarrow g(t).
+\]
+The transverse momentum scales narrow faster than the resolved direction. The exact Fourier chart Jacobian cancels between the two amplitudes. Principal argument convergence follows because the reference remains nonzero with the required branch control.
+
+The finite-scale estimate makes the limiting comparison quantitative. For a retained band radius \(r\) within the chart and omitted Gaussian mass \(M_r<M\), where \(M\) is the total Gaussian mass, the theorem \code{finite\_readout\_error} bounds the complex readout error by
+\[
+ \frac{B(t,L,r)M+(2+|g(t)|)M_r}{M-M_r}.
+\]
+Here \(B\) is the source-defined native phase budget, including transverse spreading error; the independent Gaussian estimate \(M_r\le3e^{-r^2/2}M\) controls the tail.
+
+\section{One fixed step, every tick in a certified window}
+The fixed-preparation refinement uses \(L=100{,}000\) and \(h=19/(6\cdot10^{10})\). The interval \(0\le n\le10^{20}=L^4\) defines elapsed dimensionless spreading \(t_n=n/L^4\). For one resolved direction the reference is \(g(t_n)\); for two equally resolved directions it is \(g(t_n)^2\). Both use the coupled native lattice dispersion, not independently evolved scalar axes.
+
+For either fixed preparation the theorem \code{certified\_window\_complex} gives
+\[
+ |U_n-g(t_n)^d|\le10^{-4},\qquad d\in\{1,2\}.
+\]
+The corresponding theorem \code{certified\_window\_angle} gives simultaneously
+\[
+ |U_n|\ge0.49,\qquad
+ \left|\arg U_n+\frac d2\arctan(t_n)\right|\le0.002
+\]
+at every integer tick in this explicit window. At the endpoint \(t_n=1\), these bounds yield \(-\pi/8\) and \(-\pi/4\) within the stated error. The amplitude lower bound is crucial because a phase observation alone is not meaningful at a zero of the complex amplitude. \code{fixed\_window\_order} additionally proves strict ordering of two sampled principal angles whenever the two reference angles differ by more than \(0.004\) radians.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Gouy-illustration.png}
+\caption{Analytical one- and two-axis Gaussian principal reference phases and the certified error allowance. The curves are comparison formulas, not sampled native trajectories or measured phase data.}
+\end{figure}
+\section{Scope and reproducibility}
+The formal result addresses Gaussian diffraction in the controlled free transverse tangent sector of the unchanged reciprocal update. It compares a single same-preparation central detector throughout actual integer ticks. The explicit resolution is sufficient, not necessary or optimized. It does not establish a universal nonlinear Gouy phase, measured laboratory length or clock calibration, or an experimental observation. No LeanPool acceptance or peer review is claimed.
+
+The exact owner proof is \href{https://github.com/gpartin/LeanGouyDerivation/tree/51259ccc5caf09e91c60e84f6ff1cda6b4120af1}{revision 51259ccc5caf09e91c60e84f6ff1cda6b4120af1}. Its \href{https://github.com/gpartin/LeanGouyDerivation/actions/runs/52594052042/job/162742689398}{hosted proof job} completed successfully. The source explicitly verifies the packet update, same-packet denominator, Gaussian transform, controlled chart limit, finite budget and certified fixed window in \code{Native.lean}, \code{Readout.lean}, \code{Gaussian.lean}, \code{Convergence.lean}, \code{Bounds.lean}, \code{Certified.lean}, \code{Fixed.lean}, \code{Window.lean}, and \code{Witness.lean}. The \code{verify.py} script builds the owner project and audits the declaration coverage and axioms. The GitHub proof is owner-verified; no independent empirical result or LeanPool review is asserted.
+
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. This manuscript and original illustration are governed by CC BY-NC-ND 4.0. The software repository license remains unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{comparison} I. G. da Paz et al., Experimental proposal for measuring the Gouy phase of matter waves, New Journal of Physics 13 (2011), 125005. \href{https://doi.org/10.1088/1367-2630/13/12/125005}{doi:10.1088/1367-2630/13/12/125005}.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/LeanGouyDerivation/tree/51259ccc5caf09e91c60e84f6ff1cda6b4120af1}{LeanGouyDerivation, owner-verified exact revision}, 2026.
+\end{thebibliography}
+\end{document}

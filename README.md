@@ -42,3 +42,9 @@ for the exact dependency pins, framework hashes, and scope.
 - I. G. da Paz et al., [Experimental proposal for measuring the Gouy phase of matter waves](https://doi.org/10.1088/1367-2630/13/12/125005).
 - [LeanAiryDerivation](https://github.com/gpartin/LeanAiryDerivation) for the native chart and uniform phase estimate.
 - [LeanMoshinskyDerivation](https://github.com/gpartin/LeanMoshinskyDerivation) for the principal-branch Gaussian transform.
+
+## Research preprint
+
+- [Published preprint v1.0](https://doi.org/10.5281/zenodo.25767539) and [concept DOI](https://doi.org/10.5281/zenodo.25767538).
+- [Manuscript archive](paper/README.md) and [exact owner-verified source](https://github.com/gpartin/LeanGouyDerivation/tree/51259ccc5caf09e91c60e84f6ff1cda6b4120af1).
+- Preprint reports the owner-verified mathematical scope, not LeanPool acceptance, peer review, or experimental confirmation.
