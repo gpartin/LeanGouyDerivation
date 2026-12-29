@@ -1,0 +1,16 @@
+{
+  "id": 25767539,
+  "doi": "10.5281/zenodo.25767539",
+  "title": "Carrier-Relative Gouy Phase of Prepared Matter Waves on a Reciprocal Cubic Lattice: A complex Gaussian comparison and uniform fixed-tick phase certificate in Lean 4",
+  "repo": "LeanGouyDerivation",
+  "files": {
+    "Gouy-v1.pdf": "ab5dbc2d6ed98879ef8c38c4577431d7",
+    "Gouy-v1.tex": "6c6ebad69130ced3120bd768d116e3f8",
+    "Gouy-illustration.png": "eaef9fbd2b2e2921fcd13de32b585b3f"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25767539",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25767538",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
