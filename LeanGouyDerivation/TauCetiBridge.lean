@@ -40,10 +40,11 @@ theorem tauGaussianProfile_continuous (c T : ℝ) : Continuous (tauGaussianProfi
 
 /-- This is an actual direct use of the independent Gaussian theorem,
 not a claim about a chosen pointwise representative of an arbitrary Lp element. -/
+set_option maxHeartbeats 1000000 in
 theorem tauGaussianProfile_represents (c : ℝ) (hc : 0 < c) (T : ℝ) :
     IsTauGaussianRepresentative c hc T (tauGaussianProfile c T) := by
   refine ⟨tauGaussianProfile_continuous c T, ?_⟩
-  simpa [tauGaussianEvolution, tauGaussianProfile, Module.finrank_self] using
+  simpa only [tauGaussianEvolution, tauGaussianProfile, Module.finrank_self, Nat.cast_one] using
     (TauCeti.coeFn_schrodingerPropagator_toLp_gaussian (E := ℝ) hc T)
 
 theorem tauGaussianRepresentative_unique (c : ℝ) (hc : 0 < c) (T : ℝ)
