@@ -38,7 +38,6 @@ theorem tauGaussianProfile_continuous (c T : ℝ) : Continuous (tauGaussianProfi
   unfold tauGaussianProfile
   fun_prop
 
-set_option maxHeartbeats 1000000 in
 /-- This is an actual direct use of the independent Gaussian theorem,
 not a claim about a chosen pointwise representative of an arbitrary Lp element. -/
 theorem tauGaussianProfile_represents (c : ℝ) (hc : 0 < c) (T : ℝ) :

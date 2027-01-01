@@ -85,3 +85,24 @@ At the matched dimensionless time `4*c*T`, the ratio cancels its initial
 center. Principal angle and nonzero finite-tick witnesses use that same
 representative. No arbitrary Lp point evaluation, physical beam identity,
 or general propagator convergence is inferred.
+
+
+## Accepted downstream parity (January 1, 2027 UTC)
+
+[LeanPool #1815](https://github.com/LeanPool/lean-pool/pull/1815) merged
+as `07fe0e3ebed7c955ab7b8c6a91bfcee98bce5293` from the submitted
+signed head `f316f96b798a2b2b5fa881b8d18e4d94aa885d11`. Every one of the
+19 accepted content blobs equals the reviewed submission; no maintainer
+cleanup beyond the submitted code occurred. The accepted card cites the
+immutable owner proof `c3575d0d4851de013b227e7c23e6bcc2e58c912f`.
+The port was checked with 9,806 build jobs, a matched challenge/solution
+pair, 343 declarations and strict repository static/style checks.
+
+Owner parity aligns only general proof compatibility: current
+`Complex.arg_ofReal_mul` and `Real.exp_natCast_mul` names, explicit
+`Complex.sub_re`/`Complex.sub_im` comparisons, explicit case-split tactics,
+and a default-budget Gaussian representative proof. This changes no
+declaration statement, native action, parameter or dependency. The
+published v1.0 DOI `10.5281/zenodo.25767539` (concept
+`10.5281/zenodo.25767538`) remains the immutable earlier fixed-window
+manuscript; it predates the independent propagator endpoint.
