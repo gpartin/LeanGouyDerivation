@@ -72,3 +72,16 @@ The Airy, Moshinsky and C19Core pins above remain the source authorities.
 The finish line is a certified phase and amplitude with no simulated
 trajectory, and the two-axis reference must use the same coupled C19
 dispersion in the native readout.
+
+
+## Independent Gaussian reference
+
+Use the exact TauCeti Gaussian theorem at
+`8da081f38942c3b2b4930ac863f772106d6ef9d8` in Lean 4.37.0, Mathlib
+`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The native free-wave center
+limit is compared to the actual Schrödinger evolution of a positive-width
+Schwartz Gaussian on the real line, with unique continuous representative.
+At the matched dimensionless time `4*c*T`, the ratio cancels its initial
+center. Principal angle and nonzero finite-tick witnesses use that same
+representative. No arbitrary Lp point evaluation, physical beam identity,
+or general propagator convergence is inferred.

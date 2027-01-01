@@ -30,6 +30,32 @@ of two reference angles exceeds their combined error allowance.
 
 The explicit resolution is a sufficient witness.
 
+## Independent continuum target
+
+The direct TauCeti Gaussian Schrödinger propagator is pinned to
+[`8da081f38942c3b2b4930ac863f772106d6ef9d8`](https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/PDE/Schrodinger/Gaussian.lean).
+The new `TauCetiBridge.lean` identifies the unique continuous representative
+of the actual evolved one-dimensional L2 Gaussian equivalence class, so its
+center is evaluated on the continuous function rather than an arbitrary L2
+pointwise representative. The native detector compares with its normalized
+center at dimensionless spreading time `time = 4*c*T`, where `c > 0` is
+the reference Gaussian width parameter and `T` the independent Schrödinger
+propagator time. The sign, complex power branch, and positive real initial
+normalization are explicit.
+
+- `Gouy.native_gouy_to_tauceti_center`: convergence to the actual independent
+  Gaussian representative's normalized center under `0 < 4*c*T <= 1`.
+- `Gouy.native_gouy_to_tauceti_angle`: its principal argument and native angle
+  convergence.
+- `Gouy.native_tauceti_one_spreading_witness`: arbitrarily accurate nonzero
+  native integer-tick readouts at the independently certified center
+  with `c = 1`, `T = 1/4`.
+
+This is a central readout in a prepared, one-axis free tangent limit, not
+general L2 propagator convergence or experimental validation. It does not
+change the original action, native root, or Gaussian preparation. The
+published v1.0 preprint remains its original historical source snapshot.
+
 ## Reproduction
 
 Run `python verify.py` at the repository root with the pinned Lean toolchain.
