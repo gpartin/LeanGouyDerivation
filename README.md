@@ -56,6 +56,29 @@ general L2 propagator convergence or experimental validation. It does not
 change the original action, native root, or Gaussian preparation. The
 published v1.0 preprint remains its original historical source snapshot.
 
+## LeanPool acceptance and exact scope
+
+[LeanPool PR #1815](https://github.com/LeanPool/lean-pool/pull/1815) merged on
+January 1, 2027 UTC. Its [accepted card](https://github.com/LeanPool/lean-pool/blob/07fe0e3ebed7c955ab7b8c6a91bfcee98bce5293/LeanPool/projects/gaussian-matter-wave-gouy-phase.yaml)
+cites owner proof commit `c3575d0d4851de013b227e7c23e6bcc2e58c912f`.
+All nineteen submitted content blobs matched the accepted merge exactly;
+there were no post-submission maintainer changes. The accepted port's
+relevant proof-only compatibility changes (current Mathlib lemma names,
+explicit real/imaginary subtraction rewrites, explicit case splits and
+removal of the no-longer-needed scoped heartbeat option) have been aligned
+here without changing any theorem statement or dependency pin. The
+port's module/import layout and challenge scaffold are specific to LeanPool.
+
+The accepted eight results are `native_gouy_limit`, `certified_window_angle`,
+`explicit_one_axis_tick`, `explicit_two_axis_tick`,
+`tauGaussianRepresentative_existsUnique`, `native_gouy_to_tauceti_center`,
+`native_gouy_to_tauceti_angle`, and `native_tauceti_one_spreading_witness`.
+The independent propagator comparison is the one-axis central amplitude
+and principal phase at `0 < 4*c*T <= 1`, not arbitrary L2 propagation,
+a physical optical beam or a measured experiment. The old fixed-window
+proof certifies the stated one- and two-axis native preparations; it
+does not claim the two-axis general independent propagator limit.
+
 ## Reproduction
 
 Run `python verify.py` at the repository root with the pinned Lean toolchain.
@@ -73,4 +96,4 @@ for the exact dependency pins, framework hashes, and scope.
 
 - [Published preprint v1.0](https://doi.org/10.5281/zenodo.25767539) and [concept DOI](https://doi.org/10.5281/zenodo.25767538).
 - [Manuscript archive](paper/README.md) and [exact owner-verified source](https://github.com/gpartin/LeanGouyDerivation/tree/51259ccc5caf09e91c60e84f6ff1cda6b4120af1).
-- Preprint reports the owner-verified mathematical scope, not LeanPool acceptance, peer review, or experimental confirmation.
+- The immutable v1.0 preprint predates the independent TauCeti extension and LeanPool #1815 acceptance. It reports its precise owner-verified mathematical snapshot, not the subsequently strengthened independent-library theorem, journal peer review or experimental confirmation. No new paper version or DOI has been published in this parity change.
