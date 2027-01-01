@@ -18,3 +18,8 @@ rev = "4edef5aa3b5ffb196af5de85ec268ece763d0d56"
 name = "LeanMoshinskyDerivation"
 git = "https://github.com/gpartin/LeanMoshinskyDerivation.git"
 rev = "b2216108de9c5ab2a741c7a01c9ef967cc22c42e"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"

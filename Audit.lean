@@ -28,3 +28,10 @@ run_cmd do
 #print axioms Gouy.explicit_one_axis_tick
 #print axioms Gouy.certified_window_angle
 #print axioms Gouy.explicit_two_axis_tick
+
+#check TauCeti.coeFn_schrodingerPropagator_toLp_gaussian
+#print axioms Gouy.tauGaussianProfile_represents
+#print axioms Gouy.tauGaussianRepresentative_existsUnique
+#print axioms Gouy.native_gouy_to_tauceti_center
+#print axioms Gouy.native_gouy_to_tauceti_angle
+#print axioms Gouy.native_tauceti_one_spreading_witness
