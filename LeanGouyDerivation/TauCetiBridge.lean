@@ -44,8 +44,8 @@ not a claim about a chosen pointwise representative of an arbitrary Lp element. 
 theorem tauGaussianProfile_represents (c : ℝ) (hc : 0 < c) (T : ℝ) :
     IsTauGaussianRepresentative c hc T (tauGaussianProfile c T) := by
   refine ⟨tauGaussianProfile_continuous c T, ?_⟩
-  simpa only [tauGaussianEvolution, tauGaussianProfile, Module.finrank_self, Nat.cast_one] using
-    (TauCeti.coeFn_schrodingerPropagator_toLp_gaussian (E := ℝ) hc T)
+  filter_upwards [TauCeti.coeFn_schrodingerPropagator_toLp_gaussian (E := ℝ) hc T] with x hx
+  simpa only [tauGaussianEvolution, tauGaussianProfile, Module.finrank_self, Nat.cast_one] using hx
 
 theorem tauGaussianRepresentative_unique (c : ℝ) (hc : 0 < c) (T : ℝ)
     (f : ℝ → ℂ) (hf : IsTauGaussianRepresentative c hc T f) :
