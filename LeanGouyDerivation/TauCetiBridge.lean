@@ -1,5 +1,6 @@
 import LeanGouyDerivation.Observation
 import TauCeti.Analysis.PDE.Schrodinger.Gaussian
+import Mathlib.MeasureTheory.Measure.OpenPos
 
 /-! # Independent Schrödinger Gaussian target
 
@@ -48,7 +49,7 @@ theorem tauGaussianProfile_represents (c : ℝ) (hc : 0 < c) (T : ℝ) :
 theorem tauGaussianRepresentative_unique (c : ℝ) (hc : 0 < c) (T : ℝ)
     (f : ℝ → ℂ) (hf : IsTauGaussianRepresentative c hc T f) :
     f = tauGaussianProfile c T :=
-  Measure.eq_of_ae_eq volume (hf.2.symm.trans (tauGaussianProfile_represents c hc T).2)
+  Measure.eq_of_ae_eq (hf.2.symm.trans (tauGaussianProfile_represents c hc T).2)
     hf.1 (tauGaussianProfile_continuous c T)
 
 theorem tauGaussianRepresentative_existsUnique (c : ℝ) (hc : 0 < c) (T : ℝ) :
@@ -97,7 +98,7 @@ theorem gaussianRatio_eq_tauCenter (c T : ℝ) :
   rw [div_eq_mul_inv (Real.pi : ℂ) w,
     Complex.ofReal_mul_cpow Real.pi_pos.le,
     Complex.inv_cpow w _ hwarg, Complex.cpow_neg]
-  field_simp [hpi] <;> ring
+  field_simp [hpi]
 
 /-- Native normalized center converges to the normalized center of ANY
 continuous representative of the actual TauCeti Gaussian propagator.
