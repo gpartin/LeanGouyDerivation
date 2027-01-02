@@ -94,6 +94,6 @@ for the exact dependency pins, framework hashes, and scope.
 
 ## Research preprint
 
-- [Published preprint v1.0](https://doi.org/10.5281/zenodo.25767539) and [concept DOI](https://doi.org/10.5281/zenodo.25767538).
+- [Published preprint v1.1](https://doi.org/10.5281/zenodo.25884137) and [historical v1.0](https://doi.org/10.5281/zenodo.25767539) and [concept DOI](https://doi.org/10.5281/zenodo.25767538).
 - [Manuscript archive](paper/README.md) and [exact owner-verified source](https://github.com/gpartin/LeanGouyDerivation/tree/51259ccc5caf09e91c60e84f6ff1cda6b4120af1).
-- The immutable v1.0 preprint predates the independent TauCeti extension and LeanPool #1815 acceptance. It reports its precise owner-verified mathematical snapshot, not the subsequently strengthened independent-library theorem, journal peer review or experimental confirmation. No new paper version or DOI has been published in this parity change.
+- The immutable v1.0 preprint predates the independent TauCeti extension and LeanPool #1815 acceptance. It reports its precise owner-verified mathematical snapshot, not the subsequently strengthened independent-library theorem, journal peer review or experimental confirmation. The later version 1.1 now documents the accepted independent Gaussian bridge, with its scoped one-axis result, and preserves the historical preprint files and DOI.

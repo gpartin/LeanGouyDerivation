@@ -1,0 +1,34 @@
+{
+  "id": 25884137,
+  "doi": "10.5281/zenodo.25884137",
+  "url": "https://doi.org/10.5281/zenodo.25884137",
+  "conceptdoi": "10.5281/zenodo.25767538",
+  "title": "Carrier-Relative Gouy Phase of Prepared Matter Waves on a Reciprocal Cubic Lattice: A complex Gaussian comparison and uniform fixed-tick phase certificate in Lean 4",
+  "version": "1.1",
+  "publication_date": "2027-01-01",
+  "license": "cc-by-nc-nd-4.0",
+  "state": "verified_public",
+  "public_metadata_api": "https://zenodo.org/api/records/25884137",
+  "files": {
+    "Gouy-v1.1.pdf": "7d210a47009c80b90fb0c3afa8d018f9",
+    "Gouy-v1.1.tex": "d6f61a2fa59ea5ada9b97c13b28141f1",
+    "Gouy-illustration.png": "eaef9fbd2b2e2921fcd13de32b585b3f"
+  },
+  "file_sha256": {
+    "Gouy-v1.1.pdf": "331306b745437fbbedfa86393142a5b93ad02f1e1eecafb98e31c09d6de8fdb2",
+    "Gouy-v1.1.tex": "74ecc8135dad15658a00341114200c6c10d35a1bf46de9af3852c127f3b294e2",
+    "Gouy-illustration.png": "046817afffac44be4ffdcf480de012cb3bbe5564a53778583e2196df6881983c"
+  },
+  "file_sizes": {
+    "Gouy-v1.1.pdf": 404783,
+    "Gouy-v1.1.tex": 15008,
+    "Gouy-illustration.png": 161657
+  },
+  "accepted_owner_source": "c3575d0d4851de013b227e7c23e6bcc2e58c912f",
+  "leanpool_merge": "07fe0e3ebed7c955ab7b8c6a91bfcee98bce5293",
+  "author": {
+    "name": "Partin, Greg D.",
+    "orcid": "0009-0004-0327-6528",
+    "affiliation": "Emergent Physics Lab"
+  }
+}
